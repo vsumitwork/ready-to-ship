@@ -1,11 +1,11 @@
 {
   "name": "ship-check",
-  "displayName": "Ship Check",
+  "displayName": "Ready to Ship",
   "version": "1.0.0",
   "description": "Is it ready to ship? One command checks any app for attack tests (35-row checklist), a release test (where it breaks), design polish, secrets in git, a README and a one-click start. Offline, seconds, no extra agents.",
   "author": { "name": "Sumit Verma" },
-  "homepage": "https://github.com/vsumitwork/ship-check-skills",
-  "repository": "https://github.com/vsumitwork/ship-check-skills",
+  "homepage": "https://github.com/vsumitwork/ready-to-ship",
+  "repository": "https://github.com/vsumitwork/ready-to-ship",
   "license": "MIT",
   "keywords": ["security", "testing", "release", "design", "checklist", "vibe-coding", "ship"]
 }

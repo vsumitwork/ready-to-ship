@@ -5,7 +5,7 @@ description: The 17 design-polish rules to apply before publishing any frontend 
 
 # Design polish
 
-Every frontend gets this before anyone else sees it, without being asked. The ideas come from Charles Liu's
+Every frontend gets this before anyone else sees it, without being asked. The ideas come from Charles Liu's (@charles.unemployed)
 reel "17 Design Polish Tips to Give Claude (before you publish)". The wording, the checker and its tests here
 are our own version of that list.
 

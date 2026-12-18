@@ -1,6 +1,6 @@
 {
-  "name": "ship-check-skills",
-  "description": "Ship Check: attack tests, release test and design polish for anything you build with Claude Code.",
+  "name": "ready-to-ship",
+  "description": "Ready to Ship: attack tests, release test and design polish for anything you build with Claude Code.",
   "owner": { "name": "Sumit Verma" },
   "plugins": [
     {

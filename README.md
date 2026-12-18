@@ -1,4 +1,4 @@
-# Ship Check
+# Ready to Ship
 
 **Is it ready to ship?** One command for anything you build with Claude Code:
 
@@ -28,16 +28,16 @@ ship-check: flask-minimal
 **As a plugin** (in Claude Code):
 
 ```
-/plugin marketplace add vsumitwork/ship-check-skills
-/plugin install ship-check@ship-check-skills
+/plugin marketplace add vsumitwork/ready-to-ship
+/plugin install ship-check@ready-to-ship
 ```
 
 **Or copy the skills** into your own skills folder:
 
 ```bash
-git clone https://github.com/vsumitwork/ship-check-skills
-cp -r ship-check-skills/skills/* ~/.claude/skills/                        # macOS / Linux
-# Windows PowerShell:  Copy-Item -Recurse ship-check-skills\skills\* $HOME\.claude\skills\
+git clone https://github.com/vsumitwork/ready-to-ship
+cp -r ready-to-ship/skills/* ~/.claude/skills/                        # macOS / Linux
+# Windows PowerShell:  Copy-Item -Recurse ready-to-ship\skills\* $HOME\.claude\skills\
 ```
 
 Needs Python 3.9 or newer and git. The scripts use only the Python standard library.
@@ -128,10 +128,21 @@ CI runs them on Linux, Windows and macOS for every push. There's no scheduled jo
 
 ## Credits
 
-The ideas came from three short videos: "How I can hack your vibe-coded app", "18 security holes in vibe-coded
-apps", and Charles Liu's "17 Design Polish Tips to Give Claude (before you publish)". The checklists are our own
-wording, and the code and tests are our own. Rows 27-35 come from running Cloudflare's security-audit skill on a
-real app.
+This was put together from other people's ideas and tools. Each one is credited for what it actually contributed.
+The checklists are our own wording, and the code and tests are our own; nothing below is copied into this repository.
+
+| Who | What they gave this project |
+|---|---|
+| **Nick** ([@ai.with.ni](https://www.instagram.com/ai.with.ni/)), "How I can hack your vibe-coded app" ([video](https://www.instagram.com/reel/DhAVxmdSWy_/)) | The first 15 attacks, which became the core of the 35-row checklist |
+| **Will** ([@aibro.md](https://www.instagram.com/aibro.md/)), "18 security holes in vibe-coded apps" ([video](https://www.instagram.com/reel/DhCNTeaS4_g/)) | 18 more holes, merged into the same checklist |
+| **Charles Liu** ([@charles.unemployed](https://www.instagram.com/charles.unemployed/)), "17 Design Polish Tips to Give Claude (before you publish)" ([video](https://www.instagram.com/reel/Dg2mDu4Rx75/)) | The 17 design-polish rules. The checker for 13 of them is ours |
+| The **"Brutal Release Test"** post (author unknown to us: [open an issue](https://github.com/vsumitwork/ready-to-ship/issues) and we will add your name) | The release test: its 6 areas, the SCENARIO -> EXPECTED -> ACTUAL -> RISK -> TEST format, P0/P1/P2, and "find where it breaks, label what you couldn't verify" |
+| **Cloudflare**, [security-audit skill](https://github.com/cloudflare/security-audit-skill) (MIT) | Checklist rows 27-35: what its full audit found on a real app after rows 1-26 had passed |
+| **erkamyaman**, [unslop-anything](https://github.com/erkamyaman/unslop-anything) (MIT) | The optional template-look check that ship-check runs if you have it installed. Linked, not included |
+| [Flask](https://flask.palletsprojects.com/) (BSD-3-Clause) | The example app is built on it |
+| Anthropic's [Claude Code](https://claude.com/claude-code) | Written and tested together with Claude (see the commit trailers) |
+
+If you made one of these and would like the credit worded differently, or removed, open an issue.
 
 ## License
 

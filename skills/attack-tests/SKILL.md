@@ -7,8 +7,9 @@ description: Write attack tests for any web app, tool, API, bot or dashboard, so
 
 Every app with a login, form, upload, API, database or paid key gets these while it is being built, not
 because someone remembered to ask. The checklist started from two short videos on hacking vibe-coded apps
-("How I can hack your vibe-coded app", 15 tricks; "18 security holes in vibe-coded apps"), then grew with what
-real security passes found in an app that already "looked secure". The rows and wording are our own.
+(Nick, @ai.with.ni, "How I can hack your vibe-coded app", 15 tricks; Will, @aibro.md, "18 security holes in
+vibe-coded apps"), then grew with what real security passes found in an app that already "looked secure"
+(rows 27-35 come from a run of Cloudflare's security-audit skill). The rows and wording are our own.
 
 **Reference implementation:** `examples/flask-minimal/` in this plugin's repository: a small Flask + SQLite app
 with `tests/test_attacks.py` (one numbered test per row, all 35), `tests/test_release.py` (the release test below)
@@ -89,7 +90,8 @@ re-running for each app:
 
 ## The release test
 
-Security is one half; the other is "where does it break". Before shipping, write tests in six areas, one scenario
+Security is one half; the other is "where does it break". This section follows the "Brutal Release Test" post
+(author unknown to us): its six areas, its finding format and its P0/P1/P2 scale. Before shipping, write tests in six areas, one scenario
 per test, the area in the test name (`test_empty_...`, `test_invalid_...`) and EXPECTED in the docstring:
 
 1. **Empty states** - fresh install, zero data, every page and every empty download per role; deleted records -> 404, not 500.
