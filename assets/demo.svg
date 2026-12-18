@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 542" width="940" height="542" role="img" aria-labelledby="t">
+<title id="t">ship-check says NOT READY on a quickly built app, and READY on the example app after its tests pass</title>
+<rect width="940" height="542" rx="14" fill="#0d1726"/>
+<path d="M0 14 Q0 0 14 0 H926 Q940 0 940 14 V40 H0 Z" fill="#16233a"/>
+<circle cx="24" cy="20" r="6.5" fill="#f87171"/><circle cx="46" cy="20" r="6.5" fill="#fbbf24"/><circle cx="68" cy="20" r="6.5" fill="#4ade80"/>
+<text x="470.0" y="25" text-anchor="middle" fill="#7f8ea3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">ship-check</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+<text x="28" y="64"><tspan fill="#ff7a45" font-weight="700">$ </tspan><tspan fill="#e6edf3">python ship_check.py examples/flask-minimal-broken     # what a quick prompt builds</tspan></text>
+<text x="28" y="85"><tspan fill="#e6edf3" font-weight="700">ship-check: flask-minimal-broken</tspan></text>
+<text x="28" y="106"><tspan fill="#d6deeb">  </tspan><tspan fill="#7f8ea3" font-weight="700">NOTE</tspan><tspan fill="#d6deeb">    </tspan><tspan fill="#9fb3c8">exposure</tspan><tspan fill="#d6deeb">  serves pages or an API: Flask (app.py)</tspan></text>
+<text x="28" y="127"><tspan fill="#d6deeb">  </tspan><tspan fill="#fbbf24" font-weight="700">MISSING</tspan><tspan fill="#d6deeb"> </tspan><tspan fill="#9fb3c8">security</tspan><tspan fill="#d6deeb">  no security tests. Write them with the attack-tests skill (35-row checklist)</tspan></text>
+<text x="28" y="148"><tspan fill="#d6deeb">  </tspan><tspan fill="#fbbf24" font-weight="700">MISSING</tspan><tspan fill="#d6deeb"> </tspan><tspan fill="#9fb3c8">release</tspan><tspan fill="#d6deeb">   no release tests. Write them with the attack-tests skill, section 'The release test'</tspan></text>
+<text x="28" y="169"><tspan fill="#d6deeb">  </tspan><tspan fill="#f87171" font-weight="700">FIX</tspan><tspan fill="#d6deeb">     </tspan><tspan fill="#9fb3c8">design</tspan><tspan fill="#d6deeb">    design-polish: 8 to fix: meta-preview x4 (index.html:3), use-svh (index.html:7), focu…</tspan></text>
+<text x="28" y="190"><tspan fill="#d6deeb">  </tspan><tspan fill="#7f8ea3" font-weight="700">NOTE</tspan><tspan fill="#d6deeb">    </tspan><tspan fill="#9fb3c8">design</tspan><tspan fill="#d6deeb">    unslop-anything not installed (optional): template-look check skipped</tspan></text>
+<text x="28" y="211"><tspan fill="#d6deeb">  </tspan><tspan fill="#7f8ea3" font-weight="700">NOTE</tspan><tspan fill="#d6deeb">    </tspan><tspan fill="#9fb3c8">design</tspan><tspan fill="#d6deeb">    no polish test yet, so a later change can undo the fixes (see the example app's tests…</tspan></text>
+<text x="28" y="232"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">hygiene</tspan><tspan fill="#d6deeb">   no secrets or databases tracked, now or in history</tspan></text>
+<text x="28" y="253"><tspan fill="#d6deeb">  </tspan><tspan fill="#fbbf24" font-weight="700">MISSING</tspan><tspan fill="#d6deeb"> </tspan><tspan fill="#9fb3c8">package</tspan><tspan fill="#d6deeb">   no one-click start: start.bat (Windows), start.sh / Makefile, npm start, or docker co…</tspan></text>
+<text x="28" y="274"><tspan fill="#f87171" font-weight="700">  NOT READY: 4 item(s) above.</tspan></text>
+<text x="28" y="316"><tspan fill="#ff7a45" font-weight="700">$ </tspan><tspan fill="#e6edf3">python ship_check.py examples/flask-minimal --run-tests  # after the checklists</tspan></text>
+<text x="28" y="337"><tspan fill="#e6edf3" font-weight="700">ship-check: flask-minimal</tspan></text>
+<text x="28" y="358"><tspan fill="#d6deeb">  </tspan><tspan fill="#7f8ea3" font-weight="700">NOTE</tspan><tspan fill="#d6deeb">    </tspan><tspan fill="#9fb3c8">exposure</tspan><tspan fill="#d6deeb">  serves pages or an API: Flask (app.py)</tspan></text>
+<text x="28" y="379"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">security</tspan><tspan fill="#d6deeb">  37 test functions in tests/test_attacks.py; the suite passed</tspan></text>
+<text x="28" y="400"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">release</tspan><tspan fill="#d6deeb">   24 test functions in tests/test_release.py; the suite passed</tspan></text>
+<text x="28" y="421"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">design</tspan><tspan fill="#d6deeb">    design-polish clean</tspan></text>
+<text x="28" y="442"><tspan fill="#d6deeb">  </tspan><tspan fill="#7f8ea3" font-weight="700">NOTE</tspan><tspan fill="#d6deeb">    </tspan><tspan fill="#9fb3c8">design</tspan><tspan fill="#d6deeb">    unslop-anything not installed (optional): template-look check skipped</tspan></text>
+<text x="28" y="463"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">hygiene</tspan><tspan fill="#d6deeb">   no secrets or databases tracked, now or in history</tspan></text>
+<text x="28" y="484"><tspan fill="#d6deeb">  </tspan><tspan fill="#4ade80" font-weight="700">OK</tspan><tspan fill="#d6deeb">      </tspan><tspan fill="#9fb3c8">tests</tspan><tspan fill="#d6deeb">     pytest: 114 passed in 7.45s</tspan></text>
+<text x="28" y="505"><tspan fill="#4ade80" font-weight="700">  READY: nothing missing.</tspan></text>
+</g>
+</svg>

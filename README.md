@@ -1,36 +1,53 @@
-# Ready to Ship
+<p align="center">
+  <img src="assets/logo.svg" width="180" alt="Ready to Ship logo: a small boat whose sail is a green shield with a check mark, on a starry night sea">
+</p>
 
-**Is it ready to ship?** One command for anything you build with Claude Code:
+<h1 align="center">Ready to Ship</h1>
 
-- **Security:** does it have attack tests? A 35-row checklist, and each attack becomes a test that passes only when the attack fails.
-- **Release:** does it have tests for where it breaks? Empty states, invalid input, interrupted flows, repeated clicks, stale pages, a database that is down.
-- **Design:** do the pages pass 13 mechanical design-polish rules (focus rings, sideways scroll, `100vh` on mobile, mixed greys and more)?
-- **Hygiene:** are secrets or databases tracked in git, now *or in history*? Are there key-shaped strings in the code, or a token in the remote URL?
-- **Package:** is there a README and a one-click start for the next person?
+<p align="center"><em>Dedicated to every app that worked perfectly in the demo.</em></p>
 
-It's three Claude Code skills. Claude uses them while it builds, so you don't have to remember to ask.
+<p align="center">
+  <strong>Claude says it's done. Ship Check says what's missing.</strong><br>
+  Three skills for Claude Code that find where your app breaks, what can be hacked and what still looks
+  unfinished, before anyone else finds it for you.
+</p>
 
-```
-$ python skills/ship-check/ship_check.py examples/flask-minimal --run-tests
-ship-check: flask-minimal
-  NOTE    exposure  serves pages or an API: Flask (app.py)
-  OK      security  37 test functions in tests/test_attacks.py; the suite passed
-  OK      release   24 test functions in tests/test_release.py; the suite passed
-  OK      design    design-polish clean
-  OK      design    unslop: 0 noticeable (0 taste notes; your design system wins)
-  OK      hygiene   no secrets or databases tracked, now or in history
-  OK      tests     pytest: 114 passed in 7.82s
-  READY: nothing missing.
-```
-
-## Install
-
-**As a plugin** (in Claude Code):
+<p align="center">
+  <a href="https://github.com/vsumitwork/ready-to-ship/actions/workflows/test.yml"><img alt="self-test" src="https://github.com/vsumitwork/ready-to-ship/actions/workflows/test.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776ab">
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
+  <img alt="attack checklist: 35 rows" src="https://img.shields.io/badge/attack%20checklist-35%20rows-f87171">
+  <img alt="no dependencies" src="https://img.shields.io/badge/dependencies-none-4ade80">
+</p>
 
 ```
 /plugin marketplace add vsumitwork/ready-to-ship
 /plugin install ship-check@ready-to-ship
 ```
+
+<p align="center">Then tell Claude: <strong>"is this ready to ship?"</strong> Or say nothing: it checks without being asked.</p>
+
+<p align="center">
+  <img src="assets/demo.svg" width="860" alt="ship-check says NOT READY on a quickly built app (no security tests, no release tests, 8 design problems, no start script), then READY on the example app after its 114 tests pass">
+</p>
+
+## What it checks
+
+| | Area | The question |
+|---|---|---|
+| 🛡️ | **Security** | Does it have attack tests? A 35-row checklist: XSS, IDOR, CSRF, SSRF, open redirects, session theft, upload bombs, password guessing, run-up bills and more. Each attack becomes a test that passes only when the attack *fails* |
+| 💥 | **Release** | Where does it break? Empty states, invalid input, interrupted flows, double clicks, stale pages, a database that's down |
+| 🎨 | **Design** | Do the pages pass 13 mechanical polish rules? Focus rings, sideways scroll, `100vh` on phones, mixed greys, thin small text, black shadows on colour |
+| 🔑 | **Hygiene** | Are secrets or databases in git, now *or in history*? Key-shaped strings in the code? A token in the remote URL? |
+| 📦 | **Package** | Is there a README and a one-click start for the next person? |
+
+It's a plain Python script: seconds to run, no extra agents, nothing sent anywhere. **It only says READY after
+your tests have actually run and passed**, because a test file that exists is not a test that passes.
+
+## Install
+
+**As a plugin:** the two lines at the top, typed into Claude Code.
 
 **Or copy the skills** into your own skills folder:
 
