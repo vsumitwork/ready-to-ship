@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Notes</title>
+  <style>
+    body { min-height: 100vh; }
+    a:focus, button:focus, input:focus { outline: none; }
+    .shell { width: 1100px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <form>
+      <input name="q" value="{{ q }}" placeholder="Search">
+      <button>Search</button>
+    </form>
+    <ul>{% for owner, text in rows %}<li>{{ owner }}: {{ text|safe }}</li>{% endfor %}</ul>
+  </main>
+</body>
+</html>

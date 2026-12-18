@@ -1,0 +1,12 @@
+{
+  "name": "ship-check-skills",
+  "description": "Ship Check: attack tests, release test and design polish for anything you build with Claude Code.",
+  "owner": { "name": "Sumit Verma" },
+  "plugins": [
+    {
+      "name": "ship-check",
+      "source": "./",
+      "description": "One command that says whether an app is ready to ship, plus the attack-tests and design-polish skills it points to."
+    }
+  ]
+}

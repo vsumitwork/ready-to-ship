@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Expenses{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="{{ url_for('expenses') }}">Expenses</a>
+    {% if user %}
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('expenses') }}">My expenses</a>
+      {% if user.role == 'admin' %}<a href="{{ url_for('admin') }}">Team</a>{% endif %}
+      <span class="who">{{ user.email }}</span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="quiet" type="submit">Log out</button>
+      </form>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="page">
+    {% if error %}<p class="msg msg-error" role="alert"><strong>Problem:</strong> {{ error }}</p>{% endif %}
+    {% if notice %}<p class="msg msg-ok" role="status"><strong>Done:</strong> {{ notice }}</p>{% endif %}
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

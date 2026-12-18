@@ -1,0 +1,30 @@
+name: self-test
+# Runs on push and pull request only. No schedule.
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Self-tests (ship-check + design-polish)
+        run: python -m pytest -q
+      - name: Example app's own suite
+        run: python -m pytest -q
+        working-directory: examples/flask-minimal
+      - name: ship-check says READY on the example
+        run: python skills/ship-check/ship_check.py examples/flask-minimal --run-tests
+      - name: ship-check says NOT READY on the broken example
+        shell: bash
+        run: |
+          set +e
+          python skills/ship-check/ship_check.py examples/flask-minimal-broken
+          test $? -eq 2

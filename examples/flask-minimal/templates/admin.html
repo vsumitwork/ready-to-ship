@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Team - Expenses{% endblock %}
+{% block body %}
+<h1>Team</h1>
+<div class="grid">
+  <section class="card">
+    <h2>People</h2>
+    {% if users %}
+    <table>
+      <thead><tr><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{{ "Active" if u.active else "Switched off" }}</td>
+          <td>
+            {% if u.id != user.id %}
+            <form method="post" action="{{ url_for('set_active', user_id=u.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <input type="hidden" name="active" value="{{ 0 if u.active else 1 }}">
+              <button class="quiet" type="submit">{{ "Switch off" if u.active else "Switch on" }}</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No people yet.</p>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Add a person</h2>
+    <form method="post" action="{{ url_for('add_user') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <label for="new-email">Email</label>
+      <input id="new-email" name="email" type="email" autocomplete="off" required>
+      <label for="new-password">First password (12+ characters)</label>
+      <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="role">Role</label>
+      <select id="role" name="role">
+        <option value="member">Member: own expenses only</option>
+        <option value="admin">Admin: also manages people</option>
+      </select>
+      <button type="submit">Add person</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

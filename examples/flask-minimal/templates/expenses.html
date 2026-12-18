@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}My expenses{% endblock %}
+{% block body %}
+<h1>My expenses</h1>
+<p class="total">Total: <strong>{{ "{:,.2f}".format(total / 100) }}</strong></p>
+
+<div class="grid">
+  <section class="card">
+    <h2>Add an expense</h2>
+    <form method="post" action="{{ url_for('add_expense') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <input type="hidden" name="form_id" value="{{ form_id }}">
+      <label for="description">What was it for</label>
+      <input id="description" name="description" maxlength="200" required>
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" inputmode="decimal" pattern="\d{1,7}(\.\d{1,2})?" required>
+      <label for="spent_on">Date</label>
+      <input id="spent_on" name="spent_on" type="date" min="2000-01-01" max="{{ today }}" value="{{ today }}" required>
+      <button type="submit">Save expense</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Upload a CSV</h2>
+    <p class="hint">Columns: description, amount, spent_on (YYYY-MM-DD). Up to 1,000 rows, 1 MB.</p>
+    <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <label for="file">CSV file</label>
+      <input id="file" name="file" type="file" accept=".csv,text/csv" required>
+      <button type="submit">Upload</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <div class="row">
+    <h2>List</h2>
+    <a class="link" href="{{ url_for('export') }}">Download as CSV</a>
+  </div>
+  <form method="get" action="{{ url_for('expenses') }}" class="search">
+    <label for="q">Search descriptions</label>
+    <input id="q" name="q" value="{{ q }}" maxlength="200">
+    <button class="quiet" type="submit">Search</button>
+  </form>
+  {% if rows %}
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="num">Amount</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.spent_on }}</td>
+        <td>{{ r.description }}</td>
+        <td class="num">{{ "{:,.2f}".format(r.cents / 100) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_expense', expense_id=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <button class="quiet" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% elif q %}
+  <p class="empty">No expenses match "{{ q }}".</p>
+  {% else %}
+  <p class="empty">No expenses yet. Add one above, or upload a CSV.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+# never commit these
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+instance/
+*.key
+*.pem
+# local tooling
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.claude/
+# the private handoff notes for this folder
+CLAUDE.md
